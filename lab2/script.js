@@ -203,7 +203,7 @@ function validateY(yValue) {
 
     if (y.lte(-5) || y.gte(5)) {
         document.getElementById("y").classList.add("errorY");
-        throw new Error("Значение не входит в допустимые значения");
+        throw new Error("Значение Y не входит в допустимые значения");
     }
 
     return parseDecimal(yValue, "Y");
