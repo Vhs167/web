@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Статистика')}"></head>
+<body>
+<header th:replace="~{fragments :: header}"></header>
+<nav th:replace="~{fragments :: nav}"></nav>
+
+<main>
+    <h2>Статистика</h2>
+    <table class="stats">
+        <tr><th>Всего точек</th><td th:text="${total}">0</td></tr>
+        <tr><th>Попаданий</th><td th:text="${hits}">0</td></tr>
+        <tr><th>Промахов</th><td th:text="${misses}">0</td></tr>
+        <tr>
+            <th>Последняя очистка</th>
+            <td th:if="${lastClear != null}"
+                th:data-ts="${lastClear.toInstant().toEpochMilli()}"
+                th:text="${#temporals.format(lastClear, 'dd.MM.yyyy HH:mm:ss')}">01.01.2026 00:00:00</td>
+            <td th:unless="${lastClear != null}">не производилась</td>
+        </tr>
+    </table>
+
+    <button type="button" id="open-clear">Очистить</button>
+</main>
+
+<div id="modal" class="modal-overlay" hidden>
+    <div class="modal">
+        <p>Удалить все точки?</p>
+        <form th:action="@{/clear}" method="post">
+            <button type="button" id="cancel-clear">Отмена</button>
+            <button type="submit">Очистить</button>
+        </form>
+    </div>
+</div>
+
+<script th:src="@{/static/stats.js}"></script>
+</body>
+</html>

@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+    <head th:fragment="head(title)">
+        <meta charset="UTF-8">
+        <title th:text="${title}">Заголовок</title>
+        <link rel="stylesheet" th:href="@{/static/style.css}">
+    </head>
+
+    <body>
+    <header th:fragment="header" class="header">
+        <p th:text="${student.name}">ФИО</p>
+        <p th:text="'Группа: ' +  ${student.group}">группа</p>
+        <p th:text="'Вариант: ' + ${student.variant}">вариант</p>
+    </header>
+
+    <nav th:fragment="nav">
+        <a th:href="@{/}">Статистика</a>
+        <a th:href="@{/main}">Проверка точки</a>
+    </nav>
+
+    </body>
+</html>

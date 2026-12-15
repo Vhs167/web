@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Проверка точки')}"></head>
+<body>
+<header th:replace="~{fragments :: header}"></header>
+<nav th:replace="~{fragments :: nav}"></nav>
+
+<main class="main">
+    <canvas id="plot" width="400" height="400"></canvas>
+
+    <form id="point-form" th:action="@{/main/check}" method="GET">
+        <div class="field">
+            <span>X:</span>
+            <button type="button" class="x-btn"
+                    th:each="xv : ${allowedX}"
+                    th:text="${xv}"
+                    th:data-x="${xv}">0</button>
+            <input type="hidden" name="x" id="x">
+        </div>
+
+        <div class="field">
+            <label for="y">Y(-5...5):</label>
+            <input type="text" name="y" id="y">
+        </div>
+
+        <div class="field">
+            <span>R:</span>
+            <label th:each="rv : ${allowedR}">
+                <input type="radio" name="r"
+                       th:value="${rv}"
+                       th:checked="${rv == currentR}">
+                <span th:text="${rv}">1</span>
+            </label>
+        </div>
+
+        <button type="submit">Отправить</button>
+
+        <div id="client-error" class="error"></div>
+
+        <div id="server-error" th:if="${error}" th:text="${error}">ошибка</div>
+
+    </form>
+</main>
+
+<table id="results">
+    <thead>
+    <tr><th>X</th><th>Y</th><th>R</th><th>Результат</th><th>Время</th><th>Длительность, нс</th></tr>
+    </thead>
+    <tbody>
+    <tr th:if="${#lists.isEmpty(results)}"><td colspan="6">Проверок не было</td></tr>
+    <tr th:each="res : ${results}"
+        th:data-x="${res.x}" th:data-y="${res.y}" th:data-r="${res.r}" th:data-hit="${res.hit}">
+        <td th:text="${res.x.toPlainString()}"></td>
+        <td th:text="${res.y.toPlainString()}"></td>
+        <td th:text="${res.r.toPlainString()}"></td>
+        <td th:text="${res.hit ? 'Попадание' : 'Промах'}" th:classappend="${res.hit ? 'hit' : 'miss'}"></td>
+        <td th:data-ts="${res.date.toInstant().toEpochMilli()}"
+            th:text="${#temporals.format(res.date, 'dd.MM.yyyy HH:mm:ss')}"></td>
+        <td th:text="${res.time}"></td>
+    </tr>
+    </tbody>
+</table>
+
+<script th:inline="javascript">
+    const currentR = /*[[${currentR}]]*/ null;
+</script>
+
+<script th:src="@{/static/decimal.js}"></script>
+<script th:src="@{/static/main.js}"></script>
+</body>
+</html>
